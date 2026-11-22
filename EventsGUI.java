@@ -42,8 +42,10 @@ public class EventsGUI extends javax.swing.JFrame {
         registrationBtn.addActionListener(this::registrationBtnActionPerformed);
 
         createEventBtn.setText("Create Event");
+        createEventBtn.addActionListener(this::createEventBtnActionPerformed);
 
         guidelines.setText("Guidelines");
+        guidelines.addActionListener(this::guidelinesActionPerformed);
 
         titleLabel.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         titleLabel.setText("Events Page");
@@ -51,6 +53,7 @@ public class EventsGUI extends javax.swing.JFrame {
         jTextArea1.setEditable(false);
         jTextArea1.setColumns(20);
         jTextArea1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jTextArea1.setLineWrap(true);
         jTextArea1.setRows(5);
         jTextArea1.setText("Hello! Welcome to the events page! This was coded by Aaron");
         jTextArea1.setWrapStyleWord(true);
@@ -104,6 +107,20 @@ public class EventsGUI extends javax.swing.JFrame {
         eventReg.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_registrationBtnActionPerformed
+
+    private void createEventBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createEventBtnActionPerformed
+        // TODO add your handling code here:
+        EventsCreate eventCreate = new EventsCreate();
+        eventCreate.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_createEventBtnActionPerformed
+
+    private void guidelinesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_guidelinesActionPerformed
+        // TODO add your handling code here:
+        EventsGuidelines eventGuide = new EventsGuidelines();
+        eventGuide.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_guidelinesActionPerformed
 
     /**
      * @param args the command line arguments
