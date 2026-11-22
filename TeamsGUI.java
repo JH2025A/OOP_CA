@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package switchingframesexample;
+package com.mycompany.oop_ca;
 
 /**
  *
@@ -54,6 +54,7 @@ public class TeamsGUI extends javax.swing.JFrame {
         jTextField2 = new javax.swing.JTextField();
         jMenuBar2 = new javax.swing.JMenuBar();
         jMenu13 = new javax.swing.JMenu();
+        jMenuItem1 = new javax.swing.JMenuItem();
         jMenu14 = new javax.swing.JMenu();
 
         jMenu4.setText("jMenu4");
@@ -104,6 +105,11 @@ public class TeamsGUI extends javax.swing.JFrame {
 
         jMenu13.setText("Home");
         jMenu13.addActionListener(this::jMenu13ActionPerformed);
+
+        jMenuItem1.setText("jMenuItem1");
+        jMenuItem1.addActionListener(this::jMenuItem1ActionPerformed);
+        jMenu13.add(jMenuItem1);
+
         jMenuBar2.add(jMenu13);
         jMenuBar2.add(jMenu14);
 
@@ -206,10 +212,15 @@ public class TeamsGUI extends javax.swing.JFrame {
 
     private void jMenu13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenu13ActionPerformed
         // TODO add your handling code here:
-        HomeScreenGUI myGUI = new HomeScreenGUI();
+       
+    }//GEN-LAST:event_jMenu13ActionPerformed
+
+    private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
+        // TODO add your handling code here:
+         HomeScreenGUI myGUI = new HomeScreenGUI();
         myGUI.setVisible(true);
         this.dispose();
-    }//GEN-LAST:event_jMenu13ActionPerformed
+    }//GEN-LAST:event_jMenuItem1ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -255,6 +266,7 @@ public class TeamsGUI extends javax.swing.JFrame {
     private javax.swing.JMenu jMenu8;
     private javax.swing.JMenu jMenu9;
     private javax.swing.JMenuBar jMenuBar2;
+    private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JMenuItem jMenuItem2;
     private javax.swing.JMenuItem jMenuItem3;
     private javax.swing.JRadioButton jRadioButton3;
