@@ -4,9 +4,11 @@
  */
 package com.mycompany.oop_ca;
 
+import java.io.File;
+
 /**
  *
- * @author jessi
+ * @author Jessica Hall
  */
 public class LogInGUI extends javax.swing.JFrame {
     
@@ -28,65 +30,70 @@ public class LogInGUI extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        homeScreenGUI1 = new com.mycompany.oop_ca.HomeScreenGUI();
+        sDGApp1 = new com.mycompany.oop_ca.SDGApp();
         jPanel1 = new javax.swing.JPanel();
         titleLbl = new javax.swing.JLabel();
         signInBtn = new javax.swing.JButton();
         userNameLbl = new javax.swing.JLabel();
         PasswordLbl = new javax.swing.JLabel();
-        nameF = new javax.swing.JTextField();
-        passwordF = new javax.swing.JPasswordField();
-        checkPasswordLbl = new javax.swing.JLabel();
-        checkPasswordF = new javax.swing.JPasswordField();
+        nameTF = new javax.swing.JTextField();
+        passwordPF = new javax.swing.JPasswordField();
         homeBtn = new javax.swing.JButton();
+        messageLbl = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        titleLbl.setText("Log In/Create Account");
+        titleLbl.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        titleLbl.setText("Log In:");
 
         signInBtn.setText("Sign In");
+        signInBtn.addActionListener(this::signInBtnActionPerformed);
 
-        userNameLbl.setText("name:");
+        userNameLbl.setText("Name:");
 
         PasswordLbl.setText("Password:");
 
-        passwordF.setText("jPasswordField1");
-        passwordF.addActionListener(this::passwordFActionPerformed);
+        nameTF.addActionListener(this::nameTFActionPerformed);
 
-        checkPasswordLbl.setText("check password");
-
-        checkPasswordF.setText("jPasswordField1");
+        passwordPF.addActionListener(this::passwordPFActionPerformed);
 
         homeBtn.setText("Home");
         homeBtn.addActionListener(this::homeBtnActionPerformed);
+
+        messageLbl.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        messageLbl.setForeground(new java.awt.Color(255, 51, 51));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(15, 15, 15)
-                        .addComponent(titleLbl))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(31, 31, 31)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(PasswordLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(userNameLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(checkPasswordLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(nameF, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(passwordF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(checkPasswordF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(titleLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(0, 0, Short.MAX_VALUE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(PasswordLbl)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(passwordPF, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(userNameLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(nameTF, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(75, 75, 75)
-                        .addComponent(signInBtn)))
-                .addContainerGap(224, Short.MAX_VALUE))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(homeBtn)))
+                .addGap(26, 26, 26))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(homeBtn)
-                .addGap(41, 41, 41))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(signInBtn)
+                    .addComponent(messageLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(267, 267, 267))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -96,20 +103,18 @@ public class LogInGUI extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(userNameLbl)
-                    .addComponent(nameF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(nameTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(PasswordLbl)
-                    .addComponent(passwordF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(checkPasswordLbl)
-                    .addComponent(checkPasswordF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 63, Short.MAX_VALUE)
+                    .addComponent(passwordPF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 51, Short.MAX_VALUE)
+                .addComponent(messageLbl)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(signInBtn)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(38, 38, 38)
                 .addComponent(homeBtn)
-                .addGap(27, 27, 27))
+                .addGap(19, 19, 19))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -126,15 +131,43 @@ public class LogInGUI extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void passwordFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_passwordFActionPerformed
+    private void passwordPFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_passwordPFActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_passwordFActionPerformed
-
+    }//GEN-LAST:event_passwordPFActionPerformed
+    //navigation back to home
     private void homeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_homeBtnActionPerformed
         HomeScreenGUI hsGUI=new HomeScreenGUI();
         hsGUI.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_homeBtnActionPerformed
+    //signs user in
+    private void signInBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_signInBtnActionPerformed
+        // TODO add your handling code here:
+        //gets inputs
+        char[] passwordLI;
+        String uName;
+        uName=nameTF.getText();
+        //used to see how to use the getPassword() ->https://www.youtube.com/watch?v=bMBsqqFHvJo
+        passwordLI=passwordPF.getPassword();
+        //turning passwordLI into a string
+        String password=new String(passwordLI);
+        //if the user signs in/creates an account multiple times, this will clear the last session so that it only has the most recent
+        File session= new File("session.txt");
+        session.delete(); //https://www.w3schools.com/java/java_files_delete.asp -> got syntax for .delete();
+       //creating the instantiable class for LogIn
+        LogIn myLI= new LogIn();
+        //sending the details
+        myLI.setUName(uName);
+        myLI.setPassword(password);
+        //displaying the message
+        messageLbl.setText(myLI.getMessage());
+        
+       
+    }//GEN-LAST:event_signInBtnActionPerformed
+
+    private void nameTFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nameTFActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_nameTFActionPerformed
 
     /**
      * @param args the command line arguments
@@ -163,12 +196,13 @@ public class LogInGUI extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel PasswordLbl;
-    private javax.swing.JPasswordField checkPasswordF;
-    private javax.swing.JLabel checkPasswordLbl;
     private javax.swing.JButton homeBtn;
+    private com.mycompany.oop_ca.HomeScreenGUI homeScreenGUI1;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JTextField nameF;
-    private javax.swing.JPasswordField passwordF;
+    private javax.swing.JLabel messageLbl;
+    private javax.swing.JTextField nameTF;
+    private javax.swing.JPasswordField passwordPF;
+    private com.mycompany.oop_ca.SDGApp sDGApp1;
     private javax.swing.JButton signInBtn;
     private javax.swing.JLabel titleLbl;
     private javax.swing.JLabel userNameLbl;

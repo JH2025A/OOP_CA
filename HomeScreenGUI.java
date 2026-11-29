@@ -7,7 +7,7 @@ package com.mycompany.oop_ca;
 
 /**
  *
- * @author jessi
+ * @author Jessica Hall
  */
 public class HomeScreenGUI extends javax.swing.JFrame {
     

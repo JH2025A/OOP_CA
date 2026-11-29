@@ -4,38 +4,62 @@
  */
 package com.mycompany.oop_ca;
 
+
+
 /**
  *
- * @author jessi
+ * @author Jessica Hall
  */
-public class LogIn extends Accounts{
+public class LogIn extends ReadAccounts implements Message{
     //creating variables
-    private String accounts[][];
-    private boolean passwordT,uNameExist;
-    public LogIn(String uName, String password){//checked previouse exercises to see how to invoke a super clas correctly
-        super(uName, password);//checked previouse exercises to see how to do this part right
-       //adding temporary accounts for testing
-        accounts[0][0]="test1"; //https://www.geeksforgeeks.org/java/multidimensional-arrays-in-java/ (checked here for correct syntax for adding values to list)
-        accounts[0][1]="password1";
-        accounts[1][0]="test2";
-        accounts[1][1]= "password2";
-        passwordT=false;
-        uNameExist=false;
+    private String  password, message;
+    protected String uName;
+    private boolean passwordT,uNameT;
+    public LogIn(){
+        message="";
+        
+        
+    }
+    public void setUName(String uName){
+        this.uName=uName;
+    }
+    public void setPassword(String password){
+        this.password=password;
     }
     //adding methods
-    public void checkName(){
-        for (int i=0; i<accounts.length;i++){
-            if(accounts[i][0].equals(uName)){
-                uNameExist=true;
+    public void checkDetails(){
+   
+        createAccList();
+        String details[];
+        for(int i=0; i<accList.size(); i++){
+            details=accList.get(i);
+            if(uName.equals(details[0])){
+                uNameT=true;
+                if(password.equals(details[1])){
+                    passwordT=true;
+                }else{
+                    message="Password is incorrect.";
+                }
             }
+        }
+        if (uNameT==false){
+            message="This account does not exist. ";
         }
     }
-    public void checkPassword(){
-        for (int i=0;i<accounts.length;i++){
-            if (accounts[i][1].equals(password)){
-                passwordT= true;
-            }
+   
+    //https://www.geeksforgeeks.org/java/interfaces-in-java/ -> used to understand what interfaces are for/how they work
+    @Override
+    public String getMessage(){
+        //checks the details and determines if they are correct
+        checkDetails();
+        //check the variables
+        if (uNameT==true&&passwordT==true){
+            //if they are true it creates the message
+            message="Log in successful";
+            //writes the session username to the session.txt file -> check ReadAccounts
+            accUN(uName);
         }
+        return message;
     }
     
 }
