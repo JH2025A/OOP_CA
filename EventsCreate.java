@@ -3,7 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package com.mycompany.oop_ca;
-
+import java.io.*;
+import javax.swing.JOptionPane;
 /**
  *
  * @author ACurtis
@@ -35,13 +36,13 @@ public class EventsCreate extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         eventTF = new javax.swing.JTextPane();
         jScrollPane2 = new javax.swing.JScrollPane();
-        LocationTF = new javax.swing.JTextPane();
+        locationTF = new javax.swing.JTextPane();
         jScrollPane3 = new javax.swing.JScrollPane();
         dateTF = new javax.swing.JTextPane();
         descriptionLbl = new javax.swing.JLabel();
         jScrollPane4 = new javax.swing.JScrollPane();
         descriptionTF = new javax.swing.JTextArea();
-        registerBtn = new javax.swing.JButton();
+        createBtn = new javax.swing.JButton();
         returnBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -60,7 +61,7 @@ public class EventsCreate extends javax.swing.JFrame {
 
         jScrollPane1.setViewportView(eventTF);
 
-        jScrollPane2.setViewportView(LocationTF);
+        jScrollPane2.setViewportView(locationTF);
 
         jScrollPane3.setViewportView(dateTF);
 
@@ -73,8 +74,8 @@ public class EventsCreate extends javax.swing.JFrame {
         descriptionTF.setWrapStyleWord(true);
         jScrollPane4.setViewportView(descriptionTF);
 
-        registerBtn.setText("Create");
-        registerBtn.addActionListener(this::registerBtnActionPerformed);
+        createBtn.setText("Create");
+        createBtn.addActionListener(this::createBtnActionPerformed);
 
         returnBtn.setText("Return to Menu");
         returnBtn.addActionListener(this::returnBtnActionPerformed);
@@ -85,29 +86,28 @@ public class EventsCreate extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(32, 32, 32)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(descriptionLbl)
+                    .addComponent(jLabel2)
+                    .addComponent(jLabel1)
+                    .addComponent(jLabel3))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 29, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(registerBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(descriptionLbl)
-                            .addComponent(jLabel2)
-                            .addComponent(jLabel1)
-                            .addComponent(jLabel3))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 29, Short.MAX_VALUE)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 225, Short.MAX_VALUE)
-                                .addComponent(jScrollPane2))
-                            .addComponent(jScrollPane4, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 225, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(returnBtn, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jScrollPane3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 225, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(35, 35, 35))))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 225, Short.MAX_VALUE)
+                        .addComponent(jScrollPane2))
+                    .addComponent(jScrollPane4, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 225, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 225, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(returnBtn, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(35, 35, 35))
             .addGroup(layout.createSequentialGroup()
                 .addGap(139, 139, 139)
                 .addComponent(titleLabel)
                 .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(32, 32, 32)
+                .addComponent(createBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -132,7 +132,7 @@ public class EventsCreate extends javax.swing.JFrame {
                     .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 25, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(registerBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(createBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(returnBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(26, 26, 26))
         );
@@ -140,9 +140,44 @@ public class EventsCreate extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void registerBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_registerBtnActionPerformed
+    private void createBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createBtnActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_registerBtnActionPerformed
+        // we need java.io and four variables to insert into
+        String name, date, location, desc;
+        // to use a filewriter, we first need a File named "output"
+        File output;
+        // then, both the file and buffered file writers
+        FileWriter fw;
+        BufferedWriter bw;
+        
+        //assign all four variables to their corresponsing text fields.
+        name = eventTF.getText();
+        date = dateTF.getText();
+        location = locationTF.getText();
+        desc = descriptionTF.getText();
+        
+        //now, we use try/catch to create the events
+        try {
+            //output specifies what file to create, events.txt in my case.
+            output = new File ("events.txt");
+            //fw and bw now: bw will actually write the files to the .txt
+            fw = new FileWriter(output, true);
+            //fw needs to be set with boolean true, as it will append events and not overwrite them
+            bw = new BufferedWriter(fw);
+            //below actually writes to the file
+            bw.write("Event name: " + name + "\nDate of Event: " + date + "\nLocation: " + location  + "\nDescription: " + desc);
+            //a new line is needed here, just to separeate the events.
+            bw.newLine();
+            //once completing the creation of the event, prompt user saying event created!
+            JOptionPane.showMessageDialog(null, "Event created! Thank you.");
+            bw.close();
+        //should something go wrong, catch it and explain to the user what went wrong.
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(null, "Event can't be created, due to an " + e);
+        }
+        
+        
+    }//GEN-LAST:event_createBtnActionPerformed
 
     private void returnBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_returnBtnActionPerformed
         // TODO add your handling code here:
@@ -177,7 +212,7 @@ public class EventsCreate extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JTextPane LocationTF;
+    private javax.swing.JButton createBtn;
     private javax.swing.JTextPane dateTF;
     private javax.swing.JLabel descriptionLbl;
     private javax.swing.JTextArea descriptionTF;
@@ -189,7 +224,7 @@ public class EventsCreate extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JScrollPane jScrollPane4;
-    private javax.swing.JButton registerBtn;
+    private javax.swing.JTextPane locationTF;
     private javax.swing.JButton returnBtn;
     private javax.swing.JLabel titleLabel;
     // End of variables declaration//GEN-END:variables

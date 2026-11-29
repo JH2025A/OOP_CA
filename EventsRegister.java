@@ -3,7 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package com.mycompany.oop_ca;
-
+import java.io.*;
+import javax.swing.JOptionPane;
 /**
  *
  * @author ACurtis
@@ -35,13 +36,12 @@ public class EventsRegister extends javax.swing.JFrame {
         registerBtn = new javax.swing.JButton();
         userLbl = new javax.swing.JLabel();
         passLbl = new javax.swing.JLabel();
-        emailLbl = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
         userTF = new javax.swing.JTextPane();
-        jScrollPane3 = new javax.swing.JScrollPane();
-        passTF = new javax.swing.JTextPane();
-        jScrollPane4 = new javax.swing.JScrollPane();
-        emailTF = new javax.swing.JTextPane();
+        userLbl1 = new javax.swing.JLabel();
+        jScrollPane5 = new javax.swing.JScrollPane();
+        eventTF = new javax.swing.JTextPane();
+        passTF = new javax.swing.JPasswordField();
 
         jTextArea1.setColumns(20);
         jTextArea1.setRows(5);
@@ -59,19 +59,22 @@ public class EventsRegister extends javax.swing.JFrame {
         registerBtn.addActionListener(this::registerBtnActionPerformed);
 
         userLbl.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        userLbl.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         userLbl.setText("Username");
 
         passLbl.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        passLbl.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         passLbl.setText("Password");
-
-        emailLbl.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        emailLbl.setText("Email");
 
         jScrollPane2.setViewportView(userTF);
 
-        jScrollPane3.setViewportView(passTF);
+        userLbl1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        userLbl1.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        userLbl1.setText("Event");
 
-        jScrollPane4.setViewportView(emailTF);
+        jScrollPane5.setViewportView(eventTF);
+
+        passTF.setText("jPasswordField1");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -87,22 +90,21 @@ public class EventsRegister extends javax.swing.JFrame {
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(registerBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 68, Short.MAX_VALUE)
-                                .addComponent(returnBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(registerBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(returnBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                        .addComponent(emailLbl)
-                                        .addComponent(userLbl))
+                                    .addComponent(userLbl)
                                     .addGroup(layout.createSequentialGroup()
                                         .addGap(4, 4, 4)
-                                        .addComponent(passLbl)))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(passLbl))
+                                    .addComponent(userLbl1, javax.swing.GroupLayout.Alignment.TRAILING))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 26, Short.MAX_VALUE)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(jScrollPane3, javax.swing.GroupLayout.DEFAULT_SIZE, 224, Short.MAX_VALUE)
+                                    .addComponent(passTF, javax.swing.GroupLayout.DEFAULT_SIZE, 224, Short.MAX_VALUE)
                                     .addComponent(jScrollPane2)
-                                    .addComponent(jScrollPane4, javax.swing.GroupLayout.Alignment.TRAILING))))
+                                    .addComponent(jScrollPane5, javax.swing.GroupLayout.Alignment.TRAILING))))
                         .addGap(45, 45, 45))))
         );
         layout.setVerticalGroup(
@@ -110,19 +112,19 @@ public class EventsRegister extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(17, 17, 17)
                 .addComponent(titleLabel)
-                .addGap(40, 40, 40)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 39, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jScrollPane5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(userLbl1))
+                .addGap(25, 25, 25)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(userLbl)
                     .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(25, 25, 25)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                .addGap(27, 27, 27)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(passLbl)
-                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(25, 25, 25)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(emailLbl)
-                    .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 40, Short.MAX_VALUE)
+                    .addComponent(passTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 39, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(returnBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(registerBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -141,6 +143,109 @@ public class EventsRegister extends javax.swing.JFrame {
 
     private void registerBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_registerBtnActionPerformed
         // TODO add your handling code here:
+        
+        // we need to first check if the registered event exists via BufferedReader
+        // then check both account and password.
+        // first, get the event name
+        String event = eventTF.getText();
+        
+        // then, get the user and password
+        String pass = passTF.getText();
+        String user = userTF.getText();
+        
+        // after, make a bufferedReader to check for eventName
+        File eventFile;
+        FileReader fr;
+        BufferedReader br;
+        
+        // bufferedReader code used from W3Schools.com and classwork done during college   
+        try  {
+            eventFile = new File("events.txt");
+            fr = new FileReader(eventFile);
+            br = new BufferedReader(fr);
+            
+            // to store the lines needed to read the files, we use a string to assign f
+            String lineEvent;
+            
+            // as we're comparing, and events are appended for easier access, we add strings before they begin:
+            // NOTE: this may change depending on the format accounts.txt takes in the final submission.
+            String compareEvent = "Event name: " + event;
+            String compareUser = "Name: " + user;
+            String comparePass = "Password: " + pass;
+            
+            // we need a boolean to confirm that an event has been found. important, as without it, every single time it reads a line, it will say "no event found!"
+            boolean eventConfirm = false;
+            boolean userConfirm = false;
+            boolean failure = false;
+            
+            // use a while loop to read all lines
+            while ((lineEvent = br.readLine()) != null) {
+                
+                // within the while loop, look for any events that match the users input. CASE SENSITIVE!
+                if (compareEvent.equals(lineEvent) == true){
+                    
+                    // if the event is found, a new variable called eventName is created, and the current line assigns it to that variable.
+                    // the eventConfirm boolean is then set to true, to confirm that an event has been found
+                    String eventName = lineEvent;
+                    eventConfirm = true;
+                    
+                    //once confirmed, have a dialog let them know, and create a new buffered reader for the account
+                    JOptionPane.showMessageDialog(null, "Found " + eventName + "!");
+                    BufferedReader userRead = new BufferedReader(new FileReader("accounts.txt"));
+                    
+                    // begin a new while, this time for the accounts using userRead
+                    while ((lineEvent = userRead.readLine()) != null) {
+                        
+                        // find if there's a user that matches.
+                        if (compareUser.equals(lineEvent) == true) {
+                            
+                            // set userConfirm to true
+                            userConfirm = true;
+                            
+                            // if found, attempt to log into account
+                            JOptionPane.showMessageDialog(null, "Logging into " + user + "...");
+                            
+                            // this moves from user input to password input
+                            lineEvent = userRead.readLine();
+                            // now the br is focused on the correct line, the password.
+                            
+                            // compare the password to ensure it matches
+                            if (lineEvent.equals(comparePass) == true) {
+                                
+                                // once matching username and passwords have been established, log them in
+                                JOptionPane.showMessageDialog(null, "You are now registered for " + eventName + ", " + user + "!");
+                                
+                                //once registered, exit the user out of the application. they're registered, what else do they need to do?
+                                EventsGUI eventsGUI = new EventsGUI();
+                                eventsGUI.setVisible(true);
+                                this.dispose();
+                                
+                            // if there's no password found, tell them that the password is incorrect.
+                            } else {
+                                JOptionPane.showMessageDialog(null, "Incorrect password! Please retry.");
+                            }
+                            
+                        // else, if the inputted user doesnt exist, let them know
+                        }
+                    //end of accounts.txt
+                    } if (userConfirm == false) {
+                        JOptionPane.showMessageDialog(null, "no user found!");
+                    }
+                
+                // if no method has worked, and the user has inputted the username and password correctly, set failure to true
+                failure = true;
+                } 
+            
+            // ONLY when the failure is true and no event have been found, can this message appear.
+            } if (failure == true && eventConfirm == false) {
+                JOptionPane.showMessageDialog(null, "Can't find event! Please try again.");
+            }
+        
+        // catching errors. the main reason may be the non-existence of accounts.txt, which i've labelled below.
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(null, "Error! " + e + ". Please create an event first!");
+        }
+        
     }//GEN-LAST:event_registerBtnActionPerformed
 
     /**
@@ -169,19 +274,18 @@ public class EventsRegister extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel emailLbl;
-    private javax.swing.JTextPane emailTF;
+    private javax.swing.JTextPane eventTF;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JScrollPane jScrollPane3;
-    private javax.swing.JScrollPane jScrollPane4;
+    private javax.swing.JScrollPane jScrollPane5;
     private javax.swing.JTextArea jTextArea1;
     private javax.swing.JLabel passLbl;
-    private javax.swing.JTextPane passTF;
+    private javax.swing.JPasswordField passTF;
     private javax.swing.JButton registerBtn;
     private javax.swing.JButton returnBtn;
     private javax.swing.JLabel titleLabel;
     private javax.swing.JLabel userLbl;
+    private javax.swing.JLabel userLbl1;
     private javax.swing.JTextPane userTF;
     // End of variables declaration//GEN-END:variables
 }

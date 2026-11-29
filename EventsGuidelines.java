@@ -43,7 +43,7 @@ public class EventsGuidelines extends javax.swing.JFrame {
         jTextArea1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jTextArea1.setLineWrap(true);
         jTextArea1.setRows(5);
-        jTextArea1.setText("Welcome to the guidelines page! Here are a few guidelines to ensure your event is perfect!\n\n- Example 1\n- Example 2\n- Example 3\n- Example 4\n\nIf you follow these guidelines, we're happy to have your event be hosted with us!");
+        jTextArea1.setText("Welcome to the guidelines page! Here are a few guidelines to ensure your event is perfect!\n\n- Make sure that your talk's are about more niche area's of Life on Land, as we're trying to improve the attention that other goals get.\n- When creating an event, make sure that your details are correct before creating an event: you wont be able to change them afterwards!\n- Ensure that you have a backup plan incase you can't attend a talk.\n\nIf you follow these guidelines, we're happy to have your event be hosted with us!");
         jTextArea1.setWrapStyleWord(true);
         jTextArea1.setBorder(null);
         jScrollPane1.setViewportView(jTextArea1);
@@ -64,8 +64,8 @@ public class EventsGuidelines extends javax.swing.JFrame {
                         .addGap(25, 25, 25)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(127, 127, 127)
-                        .addComponent(returnBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(120, 120, 120)
+                        .addComponent(returnBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(25, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -73,11 +73,11 @@ public class EventsGuidelines extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(19, 19, 19)
                 .addComponent(titleLabel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 205, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(returnBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 46, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(20, Short.MAX_VALUE))
+                .addContainerGap(8, Short.MAX_VALUE))
         );
 
         pack();
@@ -119,8 +119,6 @@ public class EventsGuidelines extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextArea jTextArea1;
     private javax.swing.JButton returnBtn;
-    private javax.swing.JButton returnBtn1;
-    private javax.swing.JButton returnBtn2;
     private javax.swing.JLabel titleLabel;
     // End of variables declaration//GEN-END:variables
 }

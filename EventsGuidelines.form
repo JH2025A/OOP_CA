@@ -34,8 +34,8 @@
                       <Component id="jScrollPane1" min="-2" pref="340" max="-2" attributes="0"/>
                   </Group>
                   <Group type="102" alignment="0" attributes="0">
-                      <EmptySpace min="-2" pref="127" max="-2" attributes="0"/>
-                      <Component id="returnBtn" min="-2" pref="121" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="120" max="-2" attributes="0"/>
+                      <Component id="returnBtn" min="-2" pref="135" max="-2" attributes="0"/>
                   </Group>
               </Group>
               <EmptySpace pref="25" max="32767" attributes="0"/>
@@ -47,11 +47,11 @@
           <Group type="102" attributes="0">
               <EmptySpace min="-2" pref="19" max="-2" attributes="0"/>
               <Component id="titleLabel" max="-2" attributes="0"/>
-              <EmptySpace max="-2" attributes="0"/>
+              <EmptySpace type="separate" max="-2" attributes="0"/>
               <Component id="jScrollPane1" min="-2" pref="205" max="-2" attributes="0"/>
               <EmptySpace type="separate" max="-2" attributes="0"/>
               <Component id="returnBtn" min="-2" pref="46" max="-2" attributes="0"/>
-              <EmptySpace pref="20" max="32767" attributes="0"/>
+              <EmptySpace pref="8" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -81,7 +81,7 @@
             </Property>
             <Property name="lineWrap" type="boolean" value="true"/>
             <Property name="rows" type="int" value="5"/>
-            <Property name="text" type="java.lang.String" value="Welcome to the guidelines page! Here are a few guidelines to ensure your event is perfect!&#xa;&#xa;- Example 1&#xa;- Example 2&#xa;- Example 3&#xa;- Example 4&#xa;&#xa;If you follow these guidelines, we&apos;re happy to have your event be hosted with us!"/>
+            <Property name="text" type="java.lang.String" value="Welcome to the guidelines page! Here are a few guidelines to ensure your event is perfect!&#xa;&#xa;- Make sure that your talk&apos;s are about more niche area&apos;s of Life on Land, as we&apos;re trying to improve the attention that other goals get.&#xa;- When creating an event, make sure that your details are correct before creating an event: you wont be able to change them afterwards!&#xa;- Ensure that you have a backup plan incase you can&apos;t attend a talk.&#xa;&#xa;If you follow these guidelines, we&apos;re happy to have your event be hosted with us!"/>
             <Property name="wrapStyleWord" type="boolean" value="true"/>
             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
               <Border info="null"/>
