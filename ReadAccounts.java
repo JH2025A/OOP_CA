@@ -77,6 +77,8 @@ public class ReadAccounts {
             
             bw.close();
             
+        }catch(FileNotFoundException e){
+            uName="Guest";
         }catch(IOException e){
             System.out.println("Error in writing to the file"+e);
         }
@@ -96,7 +98,10 @@ public class ReadAccounts {
             uName=br.readLine();
             
             br.close();
-        }catch(IOException e){
+        }catch(FileNotFoundException e){
+            uName="Guest";
+        }
+        catch(IOException e){
             System.out.println("Error in reading file"+e);
         }
         if(uName==null){
