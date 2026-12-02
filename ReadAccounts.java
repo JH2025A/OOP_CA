@@ -54,8 +54,6 @@ public class ReadAccounts {
             }
             
             br.close();
-        }catch(FileNotFoundException e){
-           fileEmpty=true;
         }catch(IOException e){
             System.out.println("Error in reading file"+e);
         }
@@ -98,8 +96,6 @@ public class ReadAccounts {
             uName=br.readLine();
             
             br.close();
-        }catch(FileNotFoundException e){
-           fileEmpty=true;
         }catch(IOException e){
             System.out.println("Error in reading file"+e);
         }

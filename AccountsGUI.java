@@ -42,22 +42,23 @@ public class AccountsGUI extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel1 = new javax.swing.JLabel();
-        jPanel1 = new javax.swing.JPanel();
-        pageTitleAccLbl = new javax.swing.JLabel();
+        jInternalFrame1 = new javax.swing.JInternalFrame();
         logInAccBtn = new javax.swing.JButton();
         createAccountAccBtn = new javax.swing.JButton();
-        uNameLbl = new javax.swing.JLabel();
         logOutBtn = new javax.swing.JToggleButton();
-        homeBtn = new javax.swing.JButton();
+        uNameLbl = new javax.swing.JLabel();
+        pageTitleAccLbl = new javax.swing.JLabel();
         userNameTF = new javax.swing.JTextField();
-
-        jLabel1.setText("jLabel1");
+        jMenuBar1 = new javax.swing.JMenuBar();
+        Menu = new javax.swing.JMenu();
+        accountsMI = new javax.swing.JMenuItem();
+        homeMI = new javax.swing.JMenuItem();
+        eventsGUI = new javax.swing.JMenuItem();
+        quizGUI = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        pageTitleAccLbl.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        pageTitleAccLbl.setText("Account");
+        jInternalFrame1.setVisible(true);
 
         logInAccBtn.setText("Log In");
         logInAccBtn.addActionListener(this::logInAccBtnActionPerformed);
@@ -65,109 +66,154 @@ public class AccountsGUI extends javax.swing.JFrame {
         createAccountAccBtn.setText("Create Account");
         createAccountAccBtn.addActionListener(this::createAccountAccBtnActionPerformed);
 
-        uNameLbl.setText("Name:");
-
         logOutBtn.setText("Log Out");
         logOutBtn.addActionListener(this::logOutBtnActionPerformed);
 
-        homeBtn.setText("Home");
-        homeBtn.addActionListener(this::homeBtnActionPerformed);
+        uNameLbl.setText("Name:");
+
+        pageTitleAccLbl.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        pageTitleAccLbl.setText("Account:");
 
         userNameTF.setEditable(false);
         userNameTF.setBackground(new java.awt.Color(255, 255, 255));
         userNameTF.setText(uName);
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
+        Menu.setText("Menu");
+
+        accountsMI.setText("Accounts");
+        accountsMI.addActionListener(this::accountsMIActionPerformed);
+        Menu.add(accountsMI);
+
+        homeMI.setText("Home");
+        homeMI.addActionListener(this::homeMIActionPerformed);
+        Menu.add(homeMI);
+
+        eventsGUI.setText("Events");
+        eventsGUI.addActionListener(this::eventsGUIActionPerformed);
+        Menu.add(eventsGUI);
+
+        quizGUI.setText("Quiz");
+        quizGUI.addActionListener(this::quizGUIActionPerformed);
+        Menu.add(quizGUI);
+
+        jMenuBar1.add(Menu);
+
+        jInternalFrame1.setJMenuBar(jMenuBar1);
+
+        javax.swing.GroupLayout jInternalFrame1Layout = new javax.swing.GroupLayout(jInternalFrame1.getContentPane());
+        jInternalFrame1.getContentPane().setLayout(jInternalFrame1Layout);
+        jInternalFrame1Layout.setHorizontalGroup(
+            jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jInternalFrame1Layout.createSequentialGroup()
+                .addGap(54, 54, 54)
+                .addComponent(logInAccBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(createAccountAccBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(50, 50, 50))
+            .addGroup(jInternalFrame1Layout.createSequentialGroup()
+                .addGroup(jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jInternalFrame1Layout.createSequentialGroup()
+                        .addGap(23, 23, 23)
+                        .addComponent(uNameLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(userNameTF, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(logOutBtn))
+                    .addGroup(jInternalFrame1Layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(pageTitleAccLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
-                        .addGap(16, 16, 16)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                .addComponent(uNameLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(userNameTF, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(logOutBtn))))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 247, Short.MAX_VALUE)
-                .addComponent(homeBtn)
-                .addGap(33, 33, 33))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(createAccountAccBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(logInAccBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(45, 45, 45))
+                        .addComponent(pageTitleAccLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(14, 14, 14)
-                .addComponent(pageTitleAccLbl)
-                .addGap(4, 4, 4)
-                .addComponent(logInAccBtn)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+        jInternalFrame1Layout.setVerticalGroup(
+            jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jInternalFrame1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jInternalFrame1Layout.createSequentialGroup()
+                        .addGap(0, 158, Short.MAX_VALUE)
+                        .addGroup(jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(logInAccBtn)
+                            .addComponent(createAccountAccBtn))
+                        .addGap(54, 54, 54))
+                    .addGroup(jInternalFrame1Layout.createSequentialGroup()
+                        .addComponent(pageTitleAccLbl)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(uNameLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(userNameTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(146, 146, 146)
-                        .addComponent(logOutBtn)
-                        .addContainerGap(30, Short.MAX_VALUE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(39, 39, 39)
-                        .addComponent(createAccountAccBtn)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(homeBtn)
-                        .addGap(14, 14, 14))))
+                            .addComponent(userNameTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(logOutBtn))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jInternalFrame1)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jInternalFrame1, javax.swing.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-    //navigation to log in
+
+   //logs the user out by deleting the session file and resetting the username
+    private void logOutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logOutBtnActionPerformed
+        File session= new File("session.txt");
+        session.delete();
+        userNameTF.setText("Guest");
+    }//GEN-LAST:event_logOutBtnActionPerformed
+    //navigation to create the account
+    private void createAccountAccBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createAccountAccBtnActionPerformed
+
+        CreateAccountGUI caGUI=new CreateAccountGUI();
+        caGUI.setVisible(true);
+        this.dispose();
+       
+    }//GEN-LAST:event_createAccountAccBtnActionPerformed
+
+ //navigation to log in
+   
+    //GEN-LAST:event_logInAccBtnActionPerformed
+    
+    
+ 
+
     private void logInAccBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logInAccBtnActionPerformed
         LogInGUI liGUI=new LogInGUI();
         liGUI.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_logInAccBtnActionPerformed
-    //navigation to create the account
-    private void createAccountAccBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createAccountAccBtnActionPerformed
-        CreateAccountGUI caGUI=new CreateAccountGUI();
-        caGUI.setVisible(true);
-        this.dispose();
-    }//GEN-LAST:event_createAccountAccBtnActionPerformed
-    //logs the user out by deleting the session file and resetting the username
-    private void logOutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logOutBtnActionPerformed
-        File session= new File("session.txt");
-        session.delete();
-        userNameTF.setText("Guest");
-                
-    }//GEN-LAST:event_logOutBtnActionPerformed
-    //navigation to home page
-    private void homeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_homeBtnActionPerformed
+
+    private void homeMIActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_homeMIActionPerformed
         // TODO add your handling code here:
         HomeScreenGUI hsGUI=new HomeScreenGUI();
         hsGUI.setVisible(true);
         this.dispose();
-        
-    }//GEN-LAST:event_homeBtnActionPerformed
+    }//GEN-LAST:event_homeMIActionPerformed
+
+    private void accountsMIActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_accountsMIActionPerformed
+        // TODO add your handling code here:
+        AccountsGUI aGUI= new AccountsGUI();
+        aGUI.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_accountsMIActionPerformed
+
+    private void eventsGUIActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_eventsGUIActionPerformed
+        // TODO add your handling code here:
+        EventsGUI eGUI= new EventsGUI();
+        eGUI.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_eventsGUIActionPerformed
+
+    private void quizGUIActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_quizGUIActionPerformed
+        // TODO add your handling code here:
+        TeamsGUI tGUI= new TeamsGUI();
+        tGUI.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_quizGUIActionPerformed
 
     /**
      * @param args the command line arguments
@@ -196,14 +242,18 @@ public class AccountsGUI extends javax.swing.JFrame {
     
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JMenu Menu;
+    private javax.swing.JMenuItem accountsMI;
     private javax.swing.JButton createAccountAccBtn;
-    private javax.swing.JButton homeBtn;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JPanel jPanel1;
+    private javax.swing.JMenuItem eventsGUI;
+    private javax.swing.JMenuItem homeMI;
+    private javax.swing.JInternalFrame jInternalFrame1;
+    private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JButton logInAccBtn;
     private javax.swing.JToggleButton logOutBtn;
     private javax.swing.JLabel pageTitleAccLbl;
+    private javax.swing.JMenuItem quizGUI;
     private javax.swing.JLabel uNameLbl;
-    protected javax.swing.JTextField userNameTF;
+    private javax.swing.JTextField userNameTF;
     // End of variables declaration//GEN-END:variables
 }
