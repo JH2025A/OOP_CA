@@ -1,4 +1,7 @@
 package com.mycompany.oop_ca;
+import java.io.*;
+import javax.swing.JOptionPane;
+import java.util.ArrayList;
 
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
@@ -12,12 +15,48 @@ package com.mycompany.oop_ca;
 public class EventsGUI extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(EventsGUI.class.getName());
-
+    
+    private ArrayList<String> eventList;
+    private File read;
+    private FileReader fr;
+    private BufferedReader br;
+    
     /**
      * Creates new form eventsPage
      */
     public EventsGUI() {
         initComponents();
+        
+        //setting eventsTF to display the events
+        //String[] used for getting list sorted
+        ReadAccounts readUn = new ReadAccounts();
+        String un = readUn.readAccUN();
+        unLabel.setText("Username: " + un);
+        
+        eventList = new ArrayList<>();
+        //use try/catch to retrieve events.txt
+        try {
+            //string to catch lines
+            String eventRead;
+            
+            read = new File("events.txt");
+            fr = new FileReader(read);
+            br = new BufferedReader(fr);
+            
+            //used the code from petition class to add lines to a text field
+            while ((eventRead = br.readLine()) != null) {
+                //eventList will add new fields into arrayLists to latter append into the text field
+                eventList.add(eventRead);
+            }
+            
+            for (int i = 0; i < eventList.size(); i++) {
+                eventsTF.append(eventList.get(i) + "\n"); 
+            }
+            
+        } catch (IOException e) {
+            System.out.println("oops.");
+        }
+        
     }
 
     /**
@@ -29,72 +68,140 @@ public class EventsGUI extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jInternalFrame1 = new javax.swing.JInternalFrame();
         registrationBtn = new javax.swing.JButton();
         createEventBtn = new javax.swing.JButton();
         guidelines = new javax.swing.JButton();
         titleLabel = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        events = new javax.swing.JTextArea();
+        eventsTF = new javax.swing.JTextArea();
+        menuBtn = new javax.swing.JButton();
+        unLabel = new javax.swing.JLabel();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        jMenu1 = new javax.swing.JMenu();
+        jMenuItem1 = new javax.swing.JMenuItem();
+        Quiz = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setLocation(new java.awt.Point(500, 300));
 
+        jInternalFrame1.setVisible(true);
+
+        registrationBtn.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
         registrationBtn.setText("Register");
+        registrationBtn.setMaximumSize(new java.awt.Dimension(200, 80));
         registrationBtn.addActionListener(this::registrationBtnActionPerformed);
 
+        createEventBtn.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
         createEventBtn.setText("Create Event");
+        createEventBtn.setMaximumSize(new java.awt.Dimension(200, 80));
         createEventBtn.addActionListener(this::createEventBtnActionPerformed);
 
+        guidelines.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
         guidelines.setText("Guidelines");
+        guidelines.setMaximumSize(new java.awt.Dimension(200, 80));
         guidelines.addActionListener(this::guidelinesActionPerformed);
 
-        titleLabel.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        titleLabel.setFont(new java.awt.Font("Segoe UI", 0, 36)); // NOI18N
+        titleLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titleLabel.setText("Events Page");
 
-        events.setEditable(false);
-        events.setColumns(20);
-        events.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        events.setLineWrap(true);
-        events.setRows(5);
-        events.setText("Hello! Welcome to the events page! This was coded by Aaron. This should be able to showcase the available events, the time and date, and the location that they're being held in!");
-        events.setWrapStyleWord(true);
-        events.setRequestFocusEnabled(false);
-        jScrollPane1.setViewportView(events);
+        eventsTF.setEditable(false);
+        eventsTF.setColumns(20);
+        eventsTF.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        eventsTF.setLineWrap(true);
+        eventsTF.setRows(5);
+        eventsTF.setText("Hello! Welcome to the events page! This was coded by Aaron, and is where you're able to create an event, be able to register for it if you have an account, and a guideline to follow the events and their creation.\n\nBelow are events that are currently accepting registrations.\n\n");
+        eventsTF.setWrapStyleWord(true);
+        eventsTF.setRequestFocusEnabled(false);
+        jScrollPane1.setViewportView(eventsTF);
+
+        menuBtn.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        menuBtn.setText("Main Menu");
+        menuBtn.setMaximumSize(new java.awt.Dimension(200, 80));
+        menuBtn.addActionListener(this::menuBtnActionPerformed);
+
+        unLabel.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        unLabel.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+
+        jMenu1.setText("CA");
+
+        jMenuItem1.setText("Accounts");
+        jMenuItem1.addActionListener(this::jMenuItem1ActionPerformed);
+        jMenu1.add(jMenuItem1);
+
+        Quiz.setText("Quiz");
+        Quiz.addActionListener(this::QuizActionPerformed);
+        jMenu1.add(Quiz);
+
+        jMenuBar1.add(jMenu1);
+
+        jInternalFrame1.setJMenuBar(jMenuBar1);
+
+        javax.swing.GroupLayout jInternalFrame1Layout = new javax.swing.GroupLayout(jInternalFrame1.getContentPane());
+        jInternalFrame1.getContentPane().setLayout(jInternalFrame1Layout);
+        jInternalFrame1Layout.setHorizontalGroup(
+            jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jInternalFrame1Layout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addGroup(jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jInternalFrame1Layout.createSequentialGroup()
+                        .addComponent(unLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(60, 60, 60)
+                        .addComponent(titleLabel)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(jInternalFrame1Layout.createSequentialGroup()
+                        .addGroup(jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 720, Short.MAX_VALUE)
+                            .addGroup(jInternalFrame1Layout.createSequentialGroup()
+                                .addComponent(registrationBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(73, 73, 73)
+                                .addComponent(createEventBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(guidelines, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(73, 73, 73)
+                                .addComponent(menuBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(20, 20, 20))))
+        );
+        jInternalFrame1Layout.setVerticalGroup(
+            jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jInternalFrame1Layout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addGroup(jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(titleLabel)
+                    .addComponent(unLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(44, 44, 44)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 300, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(createEventBtn, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(registrationBtn, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jInternalFrame1Layout.createSequentialGroup()
+                        .addComponent(menuBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addComponent(guidelines, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(18, 18, 18))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(20, 20, 20)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(112, 112, 112)
-                        .addComponent(titleLabel)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(registrationBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(createEventBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(guidelines, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(20, 20, 20))))
+            .addGap(0, 772, Short.MAX_VALUE)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createSequentialGroup()
+                    .addGap(0, 0, Short.MAX_VALUE)
+                    .addComponent(jInternalFrame1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(0, 0, Short.MAX_VALUE)))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(19, 19, 19)
-                .addComponent(titleLabel)
-                .addGap(18, 18, 18)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 170, Short.MAX_VALUE)
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(registrationBtn)
-                    .addComponent(createEventBtn)
-                    .addComponent(guidelines))
-                .addGap(20, 20, 20))
+            .addGap(0, 544, Short.MAX_VALUE)
+            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createSequentialGroup()
+                    .addGap(0, 0, Short.MAX_VALUE)
+                    .addComponent(jInternalFrame1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(0, 0, Short.MAX_VALUE)))
         );
 
         pack();
@@ -102,17 +209,31 @@ public class EventsGUI extends javax.swing.JFrame {
 
     private void registrationBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_registrationBtnActionPerformed
         // TODO add your handling code here:
-        //below is the code to switch frames!
-        EventsRegister eventReg = new EventsRegister();
-        eventReg.setVisible(true);
-        this.dispose();
+        ReadAccounts read = new ReadAccounts();
+        String un = read.readAccUN();
+        if (un == "Guest") {
+            JOptionPane.showMessageDialog(null, "You don't have an account. Please log into one before signing up for an event!");
+            // returns back to event menu if you dont have a username
+        } else {
+            //below is the code to switch frames!
+            EventsRegister eventReg = new EventsRegister();
+            eventReg.setVisible(true);
+            this.dispose();
+        }
     }//GEN-LAST:event_registrationBtnActionPerformed
 
     private void createEventBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createEventBtnActionPerformed
         // TODO add your handling code here:
-        EventsCreate eventCreate = new EventsCreate();
-        eventCreate.setVisible(true);
-        this.dispose();
+        ReadAccounts read = new ReadAccounts();
+        String un = read.readAccUN();
+        if (un == "Guest") {
+            JOptionPane.showMessageDialog(null, "You need an account to create events. Please log in!");
+            // returns back to event menu if you dont have a username
+        } else {
+            EventsCreate eventCreate = new EventsCreate();
+            eventCreate.setVisible(true);
+            this.dispose();
+        }
     }//GEN-LAST:event_createEventBtnActionPerformed
 
     private void guidelinesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_guidelinesActionPerformed
@@ -121,6 +242,27 @@ public class EventsGUI extends javax.swing.JFrame {
         eventGuide.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_guidelinesActionPerformed
+
+    private void menuBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuBtnActionPerformed
+        // TODO add your handling code here:
+        HomeScreenGUI homeGUI = new HomeScreenGUI();
+        homeGUI.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_menuBtnActionPerformed
+
+    private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
+        // TODO add your handling code here:
+        AccountsGUI accGUI = new AccountsGUI();
+        accGUI.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jMenuItem1ActionPerformed
+
+    private void QuizActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_QuizActionPerformed
+        // TODO add your handling code here:
+        TeamsGUI quizGUI = new TeamsGUI();
+        quizGUI.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_QuizActionPerformed
 
     /**
      * @param args the command line arguments
@@ -148,11 +290,18 @@ public class EventsGUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JMenuItem Quiz;
     private javax.swing.JButton createEventBtn;
-    private javax.swing.JTextArea events;
+    private javax.swing.JTextArea eventsTF;
     private javax.swing.JButton guidelines;
+    private javax.swing.JInternalFrame jInternalFrame1;
+    private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JButton menuBtn;
     private javax.swing.JButton registrationBtn;
     private javax.swing.JLabel titleLabel;
+    private javax.swing.JLabel unLabel;
     // End of variables declaration//GEN-END:variables
 }
