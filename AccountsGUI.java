@@ -42,6 +42,7 @@ public class AccountsGUI extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jToggleButton1 = new javax.swing.JToggleButton();
         jInternalFrame1 = new javax.swing.JInternalFrame();
         logInAccBtn = new javax.swing.JButton();
         createAccountBtn = new javax.swing.JButton();
@@ -53,8 +54,10 @@ public class AccountsGUI extends javax.swing.JFrame {
         Menu = new javax.swing.JMenu();
         accountsMI = new javax.swing.JMenuItem();
         homeMI = new javax.swing.JMenuItem();
-        eventsGUI = new javax.swing.JMenuItem();
-        quizGUI = new javax.swing.JMenuItem();
+        eventsMI = new javax.swing.JMenuItem();
+        quizMI = new javax.swing.JMenuItem();
+
+        jToggleButton1.setText("jToggleButton1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -88,13 +91,13 @@ public class AccountsGUI extends javax.swing.JFrame {
         homeMI.addActionListener(this::homeMIActionPerformed);
         Menu.add(homeMI);
 
-        eventsGUI.setText("Events");
-        eventsGUI.addActionListener(this::eventsGUIActionPerformed);
-        Menu.add(eventsGUI);
+        eventsMI.setText("Events");
+        eventsMI.addActionListener(this::eventsMIActionPerformed);
+        Menu.add(eventsMI);
 
-        quizGUI.setText("Quiz");
-        quizGUI.addActionListener(this::quizGUIActionPerformed);
-        Menu.add(quizGUI);
+        quizMI.setText("Quiz");
+        quizMI.addActionListener(this::quizMIActionPerformed);
+        Menu.add(quizMI);
 
         jMenuBar1.add(Menu);
 
@@ -201,19 +204,19 @@ public class AccountsGUI extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_accountsMIActionPerformed
 
-    private void eventsGUIActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_eventsGUIActionPerformed
+    private void eventsMIActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_eventsMIActionPerformed
         // TODO add your handling code here:
         EventsGUI eGUI= new EventsGUI();
         eGUI.setVisible(true);
         this.dispose();
-    }//GEN-LAST:event_eventsGUIActionPerformed
+    }//GEN-LAST:event_eventsMIActionPerformed
 
-    private void quizGUIActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_quizGUIActionPerformed
+    private void quizMIActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_quizMIActionPerformed
         // TODO add your handling code here:
         TeamsGUI tGUI= new TeamsGUI();
         tGUI.setVisible(true);
         this.dispose();
-    }//GEN-LAST:event_quizGUIActionPerformed
+    }//GEN-LAST:event_quizMIActionPerformed
 
     /**
      * @param args the command line arguments
@@ -245,14 +248,15 @@ public class AccountsGUI extends javax.swing.JFrame {
     private javax.swing.JMenu Menu;
     private javax.swing.JMenuItem accountsMI;
     private javax.swing.JButton createAccountBtn;
-    private javax.swing.JMenuItem eventsGUI;
+    private javax.swing.JMenuItem eventsMI;
     private javax.swing.JMenuItem homeMI;
     private javax.swing.JInternalFrame jInternalFrame1;
     private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JToggleButton jToggleButton1;
     private javax.swing.JButton logInAccBtn;
     private javax.swing.JToggleButton logOutBtn;
     private javax.swing.JLabel pageTitleAccLbl;
-    private javax.swing.JMenuItem quizGUI;
+    private javax.swing.JMenuItem quizMI;
     private javax.swing.JLabel uNameLbl;
     protected javax.swing.JTextField userNameTF;
     // End of variables declaration//GEN-END:variables
