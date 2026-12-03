@@ -31,14 +31,14 @@ public class Q6 extends javax.swing.JFrame {
     private void initComponents() {
 
         jInternalFrame1 = new javax.swing.JInternalFrame();
-        jLabel1 = new javax.swing.JLabel();
-        jRadioButton1 = new javax.swing.JRadioButton();
-        jRadioButton2 = new javax.swing.JRadioButton();
+        Q6Lbl = new javax.swing.JLabel();
+        IncorrectRB16 = new javax.swing.JRadioButton();
+        IncorrectRB17 = new javax.swing.JRadioButton();
         ans = new javax.swing.JRadioButton();
-        jRadioButton4 = new javax.swing.JRadioButton();
+        IncorrectRB18 = new javax.swing.JRadioButton();
         backBTN6 = new javax.swing.JButton();
         nextBTN6 = new javax.swing.JButton();
-        jLabel2 = new javax.swing.JLabel();
+        Q6Lbl2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -62,17 +62,17 @@ public class Q6 extends javax.swing.JFrame {
             }
         });
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 3, 13)); // NOI18N
-        jLabel1.setText("Q6: Biologists have evaluated the status of more than 160,000");
+        Q6Lbl.setFont(new java.awt.Font("Segoe UI", 3, 13)); // NOI18N
+        Q6Lbl.setText("Q6: Biologists have evaluated the status of more than 160,000");
 
-        jRadioButton1.setText("A. Around 5%");
+        IncorrectRB16.setText("A. Around 5%");
 
-        jRadioButton2.setText("B. around 20%");
+        IncorrectRB17.setText("B. around 20%");
 
         ans.setText("C. Around 30%");
         ans.addActionListener(this::ansActionPerformed);
 
-        jRadioButton4.setText("D. Around 60%");
+        IncorrectRB18.setText("D. Around 60%");
 
         backBTN6.setBackground(new java.awt.Color(204, 153, 255));
         backBTN6.setText("Back");
@@ -82,8 +82,8 @@ public class Q6 extends javax.swing.JFrame {
         nextBTN6.setText("Next");
         nextBTN6.addActionListener(this::nextBTN6ActionPerformed);
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 3, 13)); // NOI18N
-        jLabel2.setText("species of plants and animals. How many are endangered or threatened?");
+        Q6Lbl2.setFont(new java.awt.Font("Segoe UI", 3, 13)); // NOI18N
+        Q6Lbl2.setText("species of plants and animals. How many are endangered or threatened?");
 
         javax.swing.GroupLayout jInternalFrame1Layout = new javax.swing.GroupLayout(jInternalFrame1.getContentPane());
         jInternalFrame1.getContentPane().setLayout(jInternalFrame1Layout);
@@ -99,34 +99,34 @@ public class Q6 extends javax.swing.JFrame {
                 .addGroup(jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jInternalFrame1Layout.createSequentialGroup()
                         .addGap(14, 14, 14)
-                        .addComponent(jLabel1))
+                        .addComponent(Q6Lbl))
                     .addGroup(jInternalFrame1Layout.createSequentialGroup()
                         .addGap(14, 14, 14)
-                        .addComponent(jLabel2))
+                        .addComponent(Q6Lbl2))
                     .addGroup(jInternalFrame1Layout.createSequentialGroup()
                         .addGap(189, 189, 189)
                         .addGroup(jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(ans)
-                            .addComponent(jRadioButton4)
-                            .addComponent(jRadioButton2)
-                            .addComponent(jRadioButton1))))
+                            .addComponent(IncorrectRB18)
+                            .addComponent(IncorrectRB17)
+                            .addComponent(IncorrectRB16))))
                 .addContainerGap(16, Short.MAX_VALUE))
         );
         jInternalFrame1Layout.setVerticalGroup(
             jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jInternalFrame1Layout.createSequentialGroup()
                 .addGap(16, 16, 16)
-                .addComponent(jLabel1)
+                .addComponent(Q6Lbl)
                 .addGap(16, 16, 16)
-                .addComponent(jLabel2)
+                .addComponent(Q6Lbl2)
                 .addGap(18, 18, 18)
-                .addComponent(jRadioButton1)
+                .addComponent(IncorrectRB16)
                 .addGap(18, 18, 18)
-                .addComponent(jRadioButton2)
+                .addComponent(IncorrectRB17)
                 .addGap(18, 18, 18)
                 .addComponent(ans)
                 .addGap(18, 18, 18)
-                .addComponent(jRadioButton4)
+                .addComponent(IncorrectRB18)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(backBTN6)
@@ -151,20 +151,21 @@ public class Q6 extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void backBTN6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backBTN6ActionPerformed
-        // TODO add your handling code here:
+        //Brings the user back to the Q5 page.
         Q5 myGUI = new Q5();
         myGUI.setVisible(true);
         this.dispose();//make the current JFrame close
     }//GEN-LAST:event_backBTN6ActionPerformed
 
     private void nextBTN6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nextBTN6ActionPerformed
-        // TODO add your handling code here:
+        //Brings the user to the Q7 page.
         Q7 myGUI = new Q7();
         myGUI.setVisible(true);
         this.dispose();//make the current JFrame close
     }//GEN-LAST:event_nextBTN6ActionPerformed
 
     private void ansActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ansActionPerformed
+        //Increases the result variable by 1.
         result = 1;
     }//GEN-LAST:event_ansActionPerformed
 
@@ -198,14 +199,14 @@ public class Q6 extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JRadioButton IncorrectRB16;
+    private javax.swing.JRadioButton IncorrectRB17;
+    private javax.swing.JRadioButton IncorrectRB18;
+    private javax.swing.JLabel Q6Lbl;
+    private javax.swing.JLabel Q6Lbl2;
     private javax.swing.JRadioButton ans;
     private javax.swing.JButton backBTN6;
     private javax.swing.JInternalFrame jInternalFrame1;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JRadioButton jRadioButton1;
-    private javax.swing.JRadioButton jRadioButton2;
-    private javax.swing.JRadioButton jRadioButton4;
     private javax.swing.JButton nextBTN6;
     // End of variables declaration//GEN-END:variables
 }

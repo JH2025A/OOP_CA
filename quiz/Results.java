@@ -5,8 +5,6 @@
 
 package quiz;
 
-import javax.swing.SwingConstants;
-
 /**
  *
  * @author Olivia
@@ -35,17 +33,13 @@ public class Results extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel1 = new javax.swing.JLabel();
         resLabel = new javax.swing.JLabel();
         rLabel = new javax.swing.JLabel();
         jInternalFrame1 = new javax.swing.JInternalFrame();
         exitBTN = new javax.swing.JButton();
         Results = new javax.swing.JLabel();
         resBtn = new javax.swing.JButton();
-        jLabel3 = new javax.swing.JLabel();
         tLabel = new javax.swing.JLabel();
-
-        jLabel1.setText("jLabel1");
 
         resLabel.setText("Your results are:");
 
@@ -85,9 +79,6 @@ public class Results extends javax.swing.JFrame {
                         .addGap(70, 70, 70)
                         .addComponent(tLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jInternalFrame1Layout.createSequentialGroup()
-                        .addGap(18, 18, 18)
-                        .addComponent(jLabel3))
-                    .addGroup(jInternalFrame1Layout.createSequentialGroup()
                         .addGap(147, 147, 147)
                         .addComponent(exitBTN))
                     .addGroup(jInternalFrame1Layout.createSequentialGroup()
@@ -107,9 +98,7 @@ public class Results extends javax.swing.JFrame {
                 .addComponent(resBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(tLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(29, 29, 29)
-                .addComponent(jLabel3)
-                .addGap(34, 34, 34)
+                .addGap(63, 63, 63)
                 .addComponent(exitBTN))
         );
 
@@ -130,7 +119,7 @@ public class Results extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void exitBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_exitBTNActionPerformed
-        // TODO add your handling code here:
+        //On clicking the exit button, the user returns to TeamsGUI and from there can use the menu to return to the other parts of the application.
         TeamsGUI myGUI = new TeamsGUI();
         myGUI.setVisible(true);
         this.dispose();//make the current JFrame close
@@ -141,25 +130,29 @@ public class Results extends javax.swing.JFrame {
       resBtn.setVisible(false);
       Results.setVisible(false);
       tLabel.setVisible(true);
-      name = TeamsGUI.alias;
+      //Retrieved the alias variable from TeamsGUI and assigns it to the name (String) variable.
+      name = TeamsGUI.alias; 
+      //The total (int) variable retrieves the result variables from the question pages and adds them together.
       total = Q1.result + Q2.result + Q3.result + Q4.result + Q5.result +  Q6.result + Q7.result;
       tLabel.setBounds(10, 10, 1000, 1000);
+      /*Depending on how many answers the user got right,
+      a specific message is dispalyed to them alongside how many questions they got right and their alias/teamname. */
       if (total == 0){
           tLabel.setText(name + " got " + total + " right. Practice makes perfect!"); 
       } else if (total == 1){
-          tLabel.setText(name + " got " + total + " right. Keep your chin up! This was a tough one.");
+          tLabel.setText(name + " got " + total + " right. Keep your chin up!");
       } else if (total == 2){
           tLabel.setText(name + " got " + total + " right. Nice try! Don't sweat it!");
       } else if (total == 3){
           tLabel.setText(name + " got " + total + " right. You're on the right track!" );
       } else if (total == 4){
-          tLabel.setText(name + " got " + total + " right. Not bad ata all! You got more than half right.");
+          tLabel.setText(name + " got " + total + " right. Not bad at all!");
       } else if (total == 5){
-          tLabel.setText(name + " got " + total + " right. Outstanding job! You clearly know your stuff inside and out.");
+          tLabel.setText(name + " got " + total + " right. Outstanding job!");
       } else if (total == 6){
-          tLabel.setText(name + " got " + total + " right. well done! You breezed through that like a pro.");
+          tLabel.setText(name + " got " + total + " right. Well done!");
       } else if (total == 7){
-          tLabel.setText(name + " got " + total + " right. You nailed it! You got a perfect 100%.");
+          tLabel.setText(name + " got " + total + " right. You nailed it!");
       } else {
           System.out.println("Invalid Input.");
       } 
@@ -180,8 +173,6 @@ public class Results extends javax.swing.JFrame {
     private javax.swing.JLabel Results;
     private javax.swing.JButton exitBTN;
     private javax.swing.JInternalFrame jInternalFrame1;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel rLabel;
     private javax.swing.JButton resBtn;
     private javax.swing.JLabel resLabel;
