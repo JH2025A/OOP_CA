@@ -64,7 +64,7 @@
                               <Component id="messageLbl" alignment="0" min="-2" pref="240" max="-2" attributes="0"/>
                               <Group type="102" attributes="0">
                                   <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="PasswordLbl" alignment="0" min="-2" max="-2" attributes="0"/>
+                                      <Component id="passwordLbl" alignment="0" min="-2" max="-2" attributes="0"/>
                                       <Component id="userNameLbl" alignment="0" min="-2" pref="37" max="-2" attributes="0"/>
                                   </Group>
                                   <EmptySpace type="separate" max="-2" attributes="0"/>
@@ -96,7 +96,7 @@
                   </Group>
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="PasswordLbl" alignment="3" min="-2" max="-2" attributes="0"/>
+                      <Component id="passwordLbl" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="passwordPF" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace min="-2" pref="21" max="-2" attributes="0"/>
@@ -124,7 +124,7 @@
             <Property name="text" type="java.lang.String" value="Log In:"/>
           </Properties>
         </Component>
-        <Component class="javax.swing.JLabel" name="PasswordLbl">
+        <Component class="javax.swing.JLabel" name="passwordLbl">
           <Properties>
             <Property name="text" type="java.lang.String" value="Password:"/>
           </Properties>

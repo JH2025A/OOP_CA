@@ -35,7 +35,7 @@ public class LogInGUI extends javax.swing.JFrame {
         jInternalFrame1 = new javax.swing.JInternalFrame();
         userNameLbl = new javax.swing.JLabel();
         titleLbl = new javax.swing.JLabel();
-        PasswordLbl = new javax.swing.JLabel();
+        passwordLbl = new javax.swing.JLabel();
         nameTF = new javax.swing.JTextField();
         passwordPF = new javax.swing.JPasswordField();
         signInBtn = new javax.swing.JButton();
@@ -52,7 +52,7 @@ public class LogInGUI extends javax.swing.JFrame {
         titleLbl.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         titleLbl.setText("Log In:");
 
-        PasswordLbl.setText("Password:");
+        passwordLbl.setText("Password:");
 
         nameTF.addActionListener(this::nameTFActionPerformed);
 
@@ -89,7 +89,7 @@ public class LogInGUI extends javax.swing.JFrame {
                             .addComponent(messageLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 240, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(jInternalFrame1Layout.createSequentialGroup()
                                 .addGroup(jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(PasswordLbl)
+                                    .addComponent(passwordLbl)
                                     .addComponent(userNameLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGap(18, 18, 18)
                                 .addGroup(jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -112,7 +112,7 @@ public class LogInGUI extends javax.swing.JFrame {
                     .addComponent(nameTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(PasswordLbl)
+                    .addComponent(passwordLbl)
                     .addComponent(passwordPF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(21, 21, 21)
                 .addComponent(signInBtn)
@@ -209,13 +209,13 @@ public class LogInGUI extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel PasswordLbl;
     private javax.swing.JButton caBtn;
     private javax.swing.JButton homeBtn;
     private com.mycompany.oop_ca.HomeScreenGUI homeScreenGUI1;
     private javax.swing.JInternalFrame jInternalFrame1;
     private javax.swing.JLabel messageLbl;
     private javax.swing.JTextField nameTF;
+    private javax.swing.JLabel passwordLbl;
     private javax.swing.JPasswordField passwordPF;
     private com.mycompany.oop_ca.SDGApp sDGApp1;
     private javax.swing.JButton signInBtn;
