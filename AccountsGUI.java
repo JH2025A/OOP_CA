@@ -44,7 +44,7 @@ public class AccountsGUI extends javax.swing.JFrame {
 
         jInternalFrame1 = new javax.swing.JInternalFrame();
         logInAccBtn = new javax.swing.JButton();
-        createAccountAccBtn = new javax.swing.JButton();
+        createAccountBtn = new javax.swing.JButton();
         logOutBtn = new javax.swing.JToggleButton();
         uNameLbl = new javax.swing.JLabel();
         pageTitleAccLbl = new javax.swing.JLabel();
@@ -63,8 +63,8 @@ public class AccountsGUI extends javax.swing.JFrame {
         logInAccBtn.setText("Log In");
         logInAccBtn.addActionListener(this::logInAccBtnActionPerformed);
 
-        createAccountAccBtn.setText("Create Account");
-        createAccountAccBtn.addActionListener(this::createAccountAccBtnActionPerformed);
+        createAccountBtn.setText("Create Account");
+        createAccountBtn.addActionListener(this::createAccountBtnActionPerformed);
 
         logOutBtn.setText("Log Out");
         logOutBtn.addActionListener(this::logOutBtnActionPerformed);
@@ -108,7 +108,7 @@ public class AccountsGUI extends javax.swing.JFrame {
                 .addGap(54, 54, 54)
                 .addComponent(logInAccBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(createAccountAccBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(createAccountBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(50, 50, 50))
             .addGroup(jInternalFrame1Layout.createSequentialGroup()
                 .addGroup(jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -133,7 +133,7 @@ public class AccountsGUI extends javax.swing.JFrame {
                         .addGap(0, 158, Short.MAX_VALUE)
                         .addGroup(jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(logInAccBtn)
-                            .addComponent(createAccountAccBtn))
+                            .addComponent(createAccountBtn))
                         .addGap(54, 54, 54))
                     .addGroup(jInternalFrame1Layout.createSequentialGroup()
                         .addComponent(pageTitleAccLbl)
@@ -153,7 +153,7 @@ public class AccountsGUI extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jInternalFrame1, javax.swing.GroupLayout.DEFAULT_SIZE, 300, Short.MAX_VALUE)
+            .addComponent(jInternalFrame1)
         );
 
         pack();
@@ -166,17 +166,17 @@ public class AccountsGUI extends javax.swing.JFrame {
         userNameTF.setText("Guest");
     }//GEN-LAST:event_logOutBtnActionPerformed
     //navigation to create the account
-    private void createAccountAccBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createAccountAccBtnActionPerformed
+    private void createAccountBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createAccountBtnActionPerformed
 
         CreateAccountGUI caGUI=new CreateAccountGUI();
         caGUI.setVisible(true);
         this.dispose();
        
-    }//GEN-LAST:event_createAccountAccBtnActionPerformed
+    }//GEN-LAST:event_createAccountBtnActionPerformed
 
  //navigation to log in
    
-    //GEN-LAST:event_logInAccBtnActionPerformed
+                                               
     
     
  
@@ -244,7 +244,7 @@ public class AccountsGUI extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JMenu Menu;
     private javax.swing.JMenuItem accountsMI;
-    private javax.swing.JButton createAccountAccBtn;
+    private javax.swing.JButton createAccountBtn;
     private javax.swing.JMenuItem eventsGUI;
     private javax.swing.JMenuItem homeMI;
     private javax.swing.JInternalFrame jInternalFrame1;
@@ -254,6 +254,6 @@ public class AccountsGUI extends javax.swing.JFrame {
     private javax.swing.JLabel pageTitleAccLbl;
     private javax.swing.JMenuItem quizGUI;
     private javax.swing.JLabel uNameLbl;
-    private javax.swing.JTextField userNameTF;
+    protected javax.swing.JTextField userNameTF;
     // End of variables declaration//GEN-END:variables
 }
