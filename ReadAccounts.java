@@ -18,7 +18,7 @@ import java.util.ArrayList;
  * @author Jessica 
  */
 public class ReadAccounts {
-    private boolean fileEmpty;
+    
     private File infile;
     private String regex, account[];
     //protected so other classes can use it
