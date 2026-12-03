@@ -42,22 +42,19 @@ public class AccountsGUI extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jToggleButton1 = new javax.swing.JToggleButton();
         jInternalFrame1 = new javax.swing.JInternalFrame();
         logInAccBtn = new javax.swing.JButton();
         createAccountBtn = new javax.swing.JButton();
-        logOutBtn = new javax.swing.JToggleButton();
         uNameLbl = new javax.swing.JLabel();
         pageTitleAccLbl = new javax.swing.JLabel();
         userNameTF = new javax.swing.JTextField();
+        LogOutBtn = new javax.swing.JButton();
         jMenuBar1 = new javax.swing.JMenuBar();
-        Menu = new javax.swing.JMenu();
+        menu = new javax.swing.JMenu();
         accountsMI = new javax.swing.JMenuItem();
         homeMI = new javax.swing.JMenuItem();
         eventsMI = new javax.swing.JMenuItem();
         quizMI = new javax.swing.JMenuItem();
-
-        jToggleButton1.setText("jToggleButton1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -69,9 +66,6 @@ public class AccountsGUI extends javax.swing.JFrame {
         createAccountBtn.setText("Create Account");
         createAccountBtn.addActionListener(this::createAccountBtnActionPerformed);
 
-        logOutBtn.setText("Log Out");
-        logOutBtn.addActionListener(this::logOutBtnActionPerformed);
-
         uNameLbl.setText("Name:");
 
         pageTitleAccLbl.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
@@ -81,25 +75,28 @@ public class AccountsGUI extends javax.swing.JFrame {
         userNameTF.setBackground(new java.awt.Color(255, 255, 255));
         userNameTF.setText(uName);
 
-        Menu.setText("Menu");
+        LogOutBtn.setText("Log Out");
+        LogOutBtn.addActionListener(this::LogOutBtnActionPerformed);
+
+        menu.setText("Menu");
 
         accountsMI.setText("Accounts");
         accountsMI.addActionListener(this::accountsMIActionPerformed);
-        Menu.add(accountsMI);
+        menu.add(accountsMI);
 
         homeMI.setText("Home");
         homeMI.addActionListener(this::homeMIActionPerformed);
-        Menu.add(homeMI);
+        menu.add(homeMI);
 
         eventsMI.setText("Events");
         eventsMI.addActionListener(this::eventsMIActionPerformed);
-        Menu.add(eventsMI);
+        menu.add(eventsMI);
 
         quizMI.setText("Quiz");
         quizMI.addActionListener(this::quizMIActionPerformed);
-        Menu.add(quizMI);
+        menu.add(quizMI);
 
-        jMenuBar1.add(Menu);
+        jMenuBar1.add(menu);
 
         jInternalFrame1.setJMenuBar(jMenuBar1);
 
@@ -120,8 +117,8 @@ public class AccountsGUI extends javax.swing.JFrame {
                         .addComponent(uNameLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(userNameTF, javax.swing.GroupLayout.PREFERRED_SIZE, 157, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(logOutBtn))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(LogOutBtn))
                     .addGroup(jInternalFrame1Layout.createSequentialGroup()
                         .addContainerGap()
                         .addComponent(pageTitleAccLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)))
@@ -144,7 +141,7 @@ public class AccountsGUI extends javax.swing.JFrame {
                         .addGroup(jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(uNameLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(userNameTF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(logOutBtn))
+                            .addComponent(LogOutBtn))
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
 
@@ -162,13 +159,7 @@ public class AccountsGUI extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-   //logs the user out by deleting the session file and resetting the username
-    private void logOutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logOutBtnActionPerformed
-        File session= new File("session.txt");
-        session.delete();
-        userNameTF.setText("Guest");
-    }//GEN-LAST:event_logOutBtnActionPerformed
-    //navigation to create the account
+   //navigation to create the account
     private void createAccountBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createAccountBtnActionPerformed
 
         CreateAccountGUI caGUI=new CreateAccountGUI();
@@ -218,6 +209,13 @@ public class AccountsGUI extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_quizMIActionPerformed
 
+    private void LogOutBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LogOutBtnActionPerformed
+        // TODO add your handling code here
+        File session= new File("session.txt");
+        session.delete();
+        userNameTF.setText("Guest");
+    }//GEN-LAST:event_LogOutBtnActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -245,16 +243,15 @@ public class AccountsGUI extends javax.swing.JFrame {
     
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JMenu Menu;
+    private javax.swing.JButton LogOutBtn;
     private javax.swing.JMenuItem accountsMI;
     private javax.swing.JButton createAccountBtn;
     private javax.swing.JMenuItem eventsMI;
     private javax.swing.JMenuItem homeMI;
     private javax.swing.JInternalFrame jInternalFrame1;
     private javax.swing.JMenuBar jMenuBar1;
-    private javax.swing.JToggleButton jToggleButton1;
     private javax.swing.JButton logInAccBtn;
-    private javax.swing.JToggleButton logOutBtn;
+    private javax.swing.JMenu menu;
     private javax.swing.JLabel pageTitleAccLbl;
     private javax.swing.JMenuItem quizMI;
     private javax.swing.JLabel uNameLbl;
