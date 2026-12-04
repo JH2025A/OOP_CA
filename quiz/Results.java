@@ -54,9 +54,9 @@ public class Results extends javax.swing.JFrame {
 
         exitBTN.setBackground(new java.awt.Color(255, 102, 102));
         exitBTN.setText("Exit");
+        exitBTN.setToolTipText("");
+        exitBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         exitBTN.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        exitBTN.setInheritsPopupMenu(true);
-        exitBTN.setOpaque(true);
         exitBTN.addActionListener(this::exitBTNActionPerformed);
 
         Results.setFont(new java.awt.Font("Segoe UI", 3, 24)); // NOI18N
@@ -79,15 +79,15 @@ public class Results extends javax.swing.JFrame {
                         .addGap(70, 70, 70)
                         .addComponent(tLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jInternalFrame1Layout.createSequentialGroup()
-                        .addGap(147, 147, 147)
-                        .addComponent(exitBTN))
-                    .addGroup(jInternalFrame1Layout.createSequentialGroup()
                         .addGap(130, 130, 130)
                         .addComponent(Results))
                     .addGroup(jInternalFrame1Layout.createSequentialGroup()
                         .addGap(114, 114, 114)
-                        .addComponent(resBtn)))
-                .addGap(65, 65, 65))
+                        .addComponent(resBtn))
+                    .addGroup(jInternalFrame1Layout.createSequentialGroup()
+                        .addGap(143, 143, 143)
+                        .addComponent(exitBTN)))
+                .addGap(72, 72, 72))
         );
         jInternalFrame1Layout.setVerticalGroup(
             jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -98,8 +98,9 @@ public class Results extends javax.swing.JFrame {
                 .addComponent(resBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(tLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(63, 63, 63)
-                .addComponent(exitBTN))
+                .addGap(50, 50, 50)
+                .addComponent(exitBTN)
+                .addContainerGap(59, Short.MAX_VALUE))
         );
 
         exitBTN.getAccessibleContext().setAccessibleDescription("");
