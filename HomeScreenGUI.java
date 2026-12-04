@@ -124,7 +124,7 @@ public class HomeScreenGUI extends javax.swing.JFrame {
     private EventsGUI eventsGui = new EventsGUI();
     private void eventsBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_eventsBtnActionPerformed
         eventsGui.setVisible(true);
-        //this.dispose(); 
+        this.dispose(); 
     }//GEN-LAST:event_eventsBtnActionPerformed
     private TeamsGUI teamsGui= new TeamsGUI();
     private void quizBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_quizBtnActionPerformed
