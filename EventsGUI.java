@@ -54,7 +54,7 @@ public class EventsGUI extends javax.swing.JFrame {
             }
             
         } catch (IOException e) {
-            System.out.println("oops.");
+            System.out.println("No event's currently created.");
         }
         
     }
