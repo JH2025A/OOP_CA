@@ -47,7 +47,6 @@ public class Results extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jInternalFrame1.setBackground(new java.awt.Color(204, 153, 255));
         jInternalFrame1.setMinimumSize(new java.awt.Dimension(72, 13));
         jInternalFrame1.setPreferredSize(new java.awt.Dimension(434, 85));
         jInternalFrame1.setVisible(true);
@@ -102,8 +101,6 @@ public class Results extends javax.swing.JFrame {
                 .addComponent(exitBTN)
                 .addContainerGap(59, Short.MAX_VALUE))
         );
-
-        exitBTN.getAccessibleContext().setAccessibleDescription("");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);

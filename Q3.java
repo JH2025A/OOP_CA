@@ -41,7 +41,6 @@ public class Q3 extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jInternalFrame1.setBackground(new java.awt.Color(153, 153, 255));
         jInternalFrame1.setVisible(true);
 
         nextBTN3.setBackground(new java.awt.Color(153, 204, 255));

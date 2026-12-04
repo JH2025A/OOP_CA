@@ -44,7 +44,6 @@ public class CreateAccountGUI extends javax.swing.JFrame {
         liBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(425, 300));
 
         jInternalFrame1.setPreferredSize(new java.awt.Dimension(425, 300));
         jInternalFrame1.setVisible(true);
@@ -60,9 +59,14 @@ public class CreateAccountGUI extends javax.swing.JFrame {
 
         messageLbl.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         messageLbl.setForeground(new java.awt.Color(255, 51, 51));
+        messageLbl.setMaximumSize(new java.awt.Dimension(200, 16));
 
+        uNameTF.setMaximumSize(new java.awt.Dimension(64, 22));
+
+        passwordPF.setMaximumSize(new java.awt.Dimension(64, 22));
         passwordPF.addActionListener(this::passwordPFActionPerformed);
 
+        passwordConfirmationPF.setMaximumSize(new java.awt.Dimension(64, 22));
         passwordConfirmationPF.addActionListener(this::passwordConfirmationPFActionPerformed);
 
         homeBtn.setText("Home");
@@ -88,11 +92,11 @@ public class CreateAccountGUI extends javax.swing.JFrame {
                             .addComponent(uNameLbl))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(uNameTF)
+                            .addComponent(uNameTF, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addGroup(jInternalFrame1Layout.createSequentialGroup()
                                 .addComponent(passwordConfirmationPF, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addGap(0, 0, Short.MAX_VALUE))
-                            .addComponent(passwordPF)))
+                            .addComponent(passwordPF, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addGroup(jInternalFrame1Layout.createSequentialGroup()
                         .addGroup(jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(pageLbl)
@@ -102,8 +106,7 @@ public class CreateAccountGUI extends javax.swing.JFrame {
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addGap(165, 165, 165))
             .addGroup(jInternalFrame1Layout.createSequentialGroup()
-                .addComponent(messageLbl, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(0, 0, Short.MAX_VALUE)
                 .addGroup(jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jInternalFrame1Layout.createSequentialGroup()
                         .addComponent(createAccountBtn)
@@ -111,6 +114,10 @@ public class CreateAccountGUI extends javax.swing.JFrame {
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jInternalFrame1Layout.createSequentialGroup()
                         .addComponent(homeBtn)
                         .addGap(27, 27, 27))))
+            .addGroup(jInternalFrame1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(messageLbl, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
         jInternalFrame1Layout.setVerticalGroup(
             jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -131,16 +138,13 @@ public class CreateAccountGUI extends javax.swing.JFrame {
                 .addGroup(jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(passwordConfirmationLbl)
                     .addComponent(passwordConfirmationPF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGroup(jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jInternalFrame1Layout.createSequentialGroup()
-                        .addGap(32, 32, 32)
-                        .addComponent(messageLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jInternalFrame1Layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(createAccountBtn)
-                        .addGap(5, 5, 5)
-                        .addComponent(homeBtn)))
-                .addGap(37, 37, 37))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(createAccountBtn)
+                .addGap(5, 5, 5)
+                .addComponent(homeBtn)
+                .addGap(2, 2, 2)
+                .addComponent(messageLbl, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(14, 14, 14))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
