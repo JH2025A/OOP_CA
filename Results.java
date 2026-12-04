@@ -2,24 +2,24 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package com.mycompany.oop_ca;
 
-import java.awt.Component;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import javax.swing.JLabel;
+package com.mycompany.oop_ca;
 
 /**
  *
  * @author Olivia
  */
+
 public class Results extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Results.class.getName());
-
+    public int total;
+    public String name;
+    
     /**
      * Creates new form Results
      */
+    
     public Results() {
         initComponents();
     }
@@ -33,25 +33,41 @@ public class Results extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        resLabel = new javax.swing.JLabel();
+        rLabel = new javax.swing.JLabel();
         jInternalFrame1 = new javax.swing.JInternalFrame();
-        jButton1 = new javax.swing.JButton();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jButton2 = new javax.swing.JButton();
+        exitBTN = new javax.swing.JButton();
+        Results = new javax.swing.JLabel();
+        resBtn = new javax.swing.JButton();
+        tLabel = new javax.swing.JLabel();
+
+        resLabel.setText("Your results are:");
+
+        rLabel.setText("Your results are:");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        jInternalFrame1.setBackground(new java.awt.Color(204, 153, 255));
+        jInternalFrame1.setMinimumSize(new java.awt.Dimension(72, 13));
+        jInternalFrame1.setPreferredSize(new java.awt.Dimension(434, 85));
         jInternalFrame1.setVisible(true);
 
-        jButton1.setText("Exit");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        exitBTN.setBackground(new java.awt.Color(255, 102, 102));
+        exitBTN.setText("Exit");
+        exitBTN.setToolTipText("");
+        exitBTN.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        exitBTN.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        exitBTN.addActionListener(this::exitBTNActionPerformed);
 
-        jLabel1.setText("Results:");
+        Results.setFont(new java.awt.Font("Segoe UI", 3, 24)); // NOI18N
+        Results.setForeground(new java.awt.Color(0, 0, 153));
+        Results.setText("Results:");
 
-        jLabel2.setText("Your results are:");
+        resBtn.setBackground(new java.awt.Color(153, 204, 255));
+        resBtn.setText("Calculate Result ");
+        resBtn.addActionListener(this::resBtnActionPerformed);
 
-        jButton2.setText("Results");
-        jButton2.addActionListener(this::jButton2ActionPerformed);
+        tLabel.setText("   ");
 
         javax.swing.GroupLayout jInternalFrame1Layout = new javax.swing.GroupLayout(jInternalFrame1.getContentPane());
         jInternalFrame1.getContentPane().setLayout(jInternalFrame1Layout);
@@ -60,109 +76,107 @@ public class Results extends javax.swing.JFrame {
             .addGroup(jInternalFrame1Layout.createSequentialGroup()
                 .addGroup(jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jInternalFrame1Layout.createSequentialGroup()
-                        .addGap(158, 158, 158)
-                        .addComponent(jLabel1))
+                        .addGap(70, 70, 70)
+                        .addComponent(tLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jInternalFrame1Layout.createSequentialGroup()
-                        .addGap(133, 133, 133)
-                        .addGroup(jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jLabel2)
-                            .addGroup(jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(jButton1)
-                                .addComponent(jButton2)))))
-                .addContainerGap(171, Short.MAX_VALUE))
+                        .addGap(130, 130, 130)
+                        .addComponent(Results))
+                    .addGroup(jInternalFrame1Layout.createSequentialGroup()
+                        .addGap(114, 114, 114)
+                        .addComponent(resBtn))
+                    .addGroup(jInternalFrame1Layout.createSequentialGroup()
+                        .addGap(143, 143, 143)
+                        .addComponent(exitBTN)))
+                .addGap(72, 72, 72))
         );
         jInternalFrame1Layout.setVerticalGroup(
             jInternalFrame1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jInternalFrame1Layout.createSequentialGroup()
-                .addGap(16, 16, 16)
-                .addComponent(jLabel1)
-                .addGap(35, 35, 35)
-                .addComponent(jLabel2)
-                .addGap(28, 28, 28)
-                .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 101, Short.MAX_VALUE)
-                .addComponent(jButton1)
-                .addGap(14, 14, 14))
+            .addGroup(jInternalFrame1Layout.createSequentialGroup()
+                .addGap(10, 10, 10)
+                .addComponent(Results)
+                .addGap(40, 40, 40)
+                .addComponent(resBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(tLabel, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(50, 50, 50)
+                .addComponent(exitBTN)
+                .addContainerGap(59, Short.MAX_VALUE))
         );
+
+        exitBTN.getAccessibleContext().setAccessibleDescription("");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jInternalFrame1)
+            .addComponent(jInternalFrame1, javax.swing.GroupLayout.PREFERRED_SIZE, 377, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jInternalFrame1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
+            .addComponent(jInternalFrame1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 308, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
+    private void exitBTNActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_exitBTNActionPerformed
+        //On clicking the exit button, the user returns to TeamsGUI and from there can use the menu to return to the other parts of the application.
         TeamsGUI myGUI = new TeamsGUI();
         myGUI.setVisible(true);
         this.dispose();//make the current JFrame close
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_exitBTNActionPerformed
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:   
-        ActionListener listener;
-        listener = new ActionListener(){
-            int result = 0;
-            @Override
-            public void actionPerformed(ActionEvent event){
-                result++;
-                Results label = new Results();
-                //label.setText(result + ", well done!");
-            }
-        };
-        //jRadioButton1.addActionListener(listener);
-    }//GEN-LAST:event_jButton2ActionPerformed
+    private void resBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_resBtnActionPerformed
+      rLabel.setVisible(true);
+      resBtn.setVisible(false);
+      Results.setVisible(false);
+      tLabel.setVisible(true);
+      //Retrieved the alias variable from TeamsGUI and assigns it to the name (String) variable.
+      name = TeamsGUI.alias; 
+      //The total (int) variable retrieves the result variables from the question pages and adds them together.
+      total = Q1.result + Q2.result + Q3.result + Q4.result + Q5.result +  Q6.result + Q7.result;
+      tLabel.setBounds(10, 10, 1000, 1000);
+      /*Depending on how many answers the user got right,
+      a specific message is dispalyed to them alongside how many questions they got right and their alias/teamname. */
+      if (total == 0){
+          tLabel.setText(name + " got " + total + " right. Practice makes perfect!"); 
+      } else if (total == 1){
+          tLabel.setText(name + " got " + total + " right. Keep your chin up!");
+      } else if (total == 2){
+          tLabel.setText(name + " got " + total + " right. Nice try! Don't sweat it!");
+      } else if (total == 3){
+          tLabel.setText(name + " got " + total + " right. You're on the right track!" );
+      } else if (total == 4){
+          tLabel.setText(name + " got " + total + " right. Not bad at all!");
+      } else if (total == 5){
+          tLabel.setText(name + " got " + total + " right. Outstanding job!");
+      } else if (total == 6){
+          tLabel.setText(name + " got " + total + " right. Well done!");
+      } else if (total == 7){
+          tLabel.setText(name + " got " + total + " right. You nailed it!");
+      } else {
+          System.out.println("Invalid Input.");
+      } 
+    }//GEN-LAST:event_resBtnActionPerformed
 
     /**
      * @param args the command line arguments
      */
+    
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+        
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new Results().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
+    private javax.swing.JLabel Results;
+    private javax.swing.JButton exitBTN;
     private javax.swing.JInternalFrame jInternalFrame1;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel rLabel;
+    private javax.swing.JButton resBtn;
+    private javax.swing.JLabel resLabel;
+    private javax.swing.JLabel tLabel;
     // End of variables declaration//GEN-END:variables
-
-    private static class jRadioButton1 {
-
-        private static void addActionListener(ActionListener listener) {
-            throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-        }
-
-        public jRadioButton1() {
-        }
-    }
 }

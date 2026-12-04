@@ -14,7 +14,6 @@ public class Quiz {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        // TODO code application logic here
         TeamsGUI myGUI = new TeamsGUI();
         myGUI.setVisible(true);
     }

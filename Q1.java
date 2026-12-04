@@ -4,18 +4,15 @@
  */
 package com.mycompany.oop_ca;
 
-import java.awt.event.ActionEvent;
-import javax.swing.JOptionPane;
-
 /**
  *
  * @author Olivia
  */
+
 public class Q1 extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Q1.class.getName());
     public static int result;
-    public String score;
 
     /**
      * Creates new form Q1
@@ -33,80 +30,92 @@ public class Q1 extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jRadioButton2 = new javax.swing.JRadioButton();
-        jTextField1 = new javax.swing.JTextField();
         jInternalFrame3 = new javax.swing.JInternalFrame();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
-        jLabel7 = new javax.swing.JLabel();
-        jRadioButton1 = new javax.swing.JRadioButton();
-        jRadioButton3 = new javax.swing.JRadioButton();
-        jRadioButton4 = new javax.swing.JRadioButton();
-        jRadioButton5 = new javax.swing.JRadioButton();
-
-        jTextField1.setText("jTextField1");
+        back1 = new javax.swing.JButton();
+        next1 = new javax.swing.JButton();
+        Q1Label = new javax.swing.JLabel();
+        ans = new javax.swing.JRadioButton();
+        IncorrectRB2 = new javax.swing.JRadioButton();
+        IncorrectRB3 = new javax.swing.JRadioButton();
+        IncorrectRB1 = new javax.swing.JRadioButton();
+        Q1Label2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jInternalFrame3.setVisible(true);
 
-        jButton2.setText("Back");
-        jButton2.addActionListener(this::jButton2ActionPerformed);
+        back1.setBackground(new java.awt.Color(204, 153, 255));
+        back1.setText("Back");
+        back1.addActionListener(this::back1ActionPerformed);
 
-        jButton3.setText("Next");
-        jButton3.addActionListener(this::jButton3ActionPerformed);
+        next1.setBackground(new java.awt.Color(153, 204, 255));
+        next1.setText("Next");
+        next1.addActionListener(this::next1ActionPerformed);
 
-        jLabel7.setText(" Q1: How many plant and animal species are in danger of extinction because of human activities?");
+        Q1Label.setFont(new java.awt.Font("Segoe UI", 3, 14)); // NOI18N
+        Q1Label.setText(" Q1: How many plant and animal species are in danger ");
 
-        jRadioButton1.setText("A. Up to 1 million");
-        jRadioButton1.addActionListener(this::jRadioButton1ActionPerformed);
-        jRadioButton1.addPropertyChangeListener(this::jRadioButton1PropertyChange);
+        ans.setText("A. Up to 1 million");
+        ans.addActionListener(this::ansActionPerformed);
+        ans.addPropertyChangeListener(this::ansPropertyChange);
 
-        jRadioButton3.setText("C. up to 1 thousand");
-        jRadioButton3.addActionListener(this::jRadioButton3ActionPerformed);
+        IncorrectRB2.setText("C. up to 1 thousand");
+        IncorrectRB2.addActionListener(this::IncorrectRB2ActionPerformed);
 
-        jRadioButton4.setText("D. up to 1 hundred ");
+        IncorrectRB3.setText("D. up to 1 hundred ");
 
-        jRadioButton5.setText("B. up to 10 thousand");
-        jRadioButton5.addActionListener(this::jRadioButton5ActionPerformed);
+        IncorrectRB1.setText("B. up to 10 thousand");
+        IncorrectRB1.addActionListener(this::IncorrectRB1ActionPerformed);
+
+        Q1Label2.setFont(new java.awt.Font("Segoe UI", 3, 14)); // NOI18N
+        Q1Label2.setText("of extinction because of human activities?");
 
         javax.swing.GroupLayout jInternalFrame3Layout = new javax.swing.GroupLayout(jInternalFrame3.getContentPane());
         jInternalFrame3.getContentPane().setLayout(jInternalFrame3Layout);
         jInternalFrame3Layout.setHorizontalGroup(
             jInternalFrame3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jInternalFrame3Layout.createSequentialGroup()
-                .addGap(92, 92, 92)
                 .addGroup(jInternalFrame3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jRadioButton4)
-                    .addComponent(jRadioButton1)
-                    .addGroup(jInternalFrame3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(jLabel7)
-                        .addGroup(jInternalFrame3Layout.createSequentialGroup()
-                            .addComponent(jButton2)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jButton3)))
-                    .addComponent(jRadioButton5)
-                    .addComponent(jRadioButton3))
-                .addContainerGap(81, Short.MAX_VALUE))
+                    .addGroup(jInternalFrame3Layout.createSequentialGroup()
+                        .addGap(28, 28, 28)
+                        .addGroup(jInternalFrame3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jInternalFrame3Layout.createSequentialGroup()
+                                .addComponent(back1)
+                                .addGap(206, 206, 206)
+                                .addComponent(next1))
+                            .addComponent(Q1Label)
+                            .addGroup(jInternalFrame3Layout.createSequentialGroup()
+                                .addGap(26, 26, 26)
+                                .addComponent(Q1Label2))))
+                    .addGroup(jInternalFrame3Layout.createSequentialGroup()
+                        .addGap(130, 130, 130)
+                        .addGroup(jInternalFrame3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(IncorrectRB1)
+                            .addComponent(ans)
+                            .addComponent(IncorrectRB2)
+                            .addComponent(IncorrectRB3))))
+                .addContainerGap(16, Short.MAX_VALUE))
         );
         jInternalFrame3Layout.setVerticalGroup(
             jInternalFrame3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jInternalFrame3Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel7)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jRadioButton1)
-                .addGap(23, 23, 23)
-                .addComponent(jRadioButton5)
+                .addGap(17, 17, 17)
+                .addComponent(Q1Label)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(Q1Label2)
                 .addGap(18, 18, 18)
-                .addComponent(jRadioButton3)
-                .addGap(24, 24, 24)
-                .addComponent(jRadioButton4)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 40, Short.MAX_VALUE)
+                .addComponent(ans)
+                .addGap(18, 18, 18)
+                .addComponent(IncorrectRB1)
+                .addGap(18, 18, 18)
+                .addComponent(IncorrectRB2)
+                .addGap(18, 18, 18)
+                .addComponent(IncorrectRB3)
+                .addGap(18, 18, 18)
                 .addGroup(jInternalFrame3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton2)
-                    .addComponent(jButton3))
-                .addGap(18, 18, 18))
+                    .addComponent(back1)
+                    .addComponent(next1))
+                .addGap(31, 31, 31))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -123,39 +132,41 @@ public class Q1 extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
+    private void back1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_back1ActionPerformed
+        //Brings the user back to TeamsGUI.
         TeamsGUI myGUI = new TeamsGUI();
         myGUI.setVisible(true);
-        this.dispose();//make the current JFrame close
-    }//GEN-LAST:event_jButton2ActionPerformed
+        this.dispose();
+    }//GEN-LAST:event_back1ActionPerformed
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        // TODO add your handling code here:
+    private void next1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_next1ActionPerformed
+        //Brings the user to the Q2 page.
         Q2 myGUI = new Q2();
         myGUI.setVisible(true);
         this.dispose();//make the current JFrame close
-    }//GEN-LAST:event_jButton3ActionPerformed
+    }//GEN-LAST:event_next1ActionPerformed
 
-    private void jRadioButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jRadioButton5ActionPerformed
+    private void IncorrectRB1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_IncorrectRB1ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jRadioButton5ActionPerformed
+    }//GEN-LAST:event_IncorrectRB1ActionPerformed
 
-    private void jRadioButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jRadioButton1ActionPerformed
+    private void ansActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ansActionPerformed
+        //Increases the result variable by one.
+        result = 1;
+    }//GEN-LAST:event_ansActionPerformed
 
-    }//GEN-LAST:event_jRadioButton1ActionPerformed
-
-    private void jRadioButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jRadioButton3ActionPerformed
+    private void IncorrectRB2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_IncorrectRB2ActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jRadioButton3ActionPerformed
+    }//GEN-LAST:event_IncorrectRB2ActionPerformed
 
-    private void jRadioButton1PropertyChange(java.beans.PropertyChangeEvent evt) {//GEN-FIRST:event_jRadioButton1PropertyChange
-                                                                      
-    }//GEN-LAST:event_jRadioButton1PropertyChange
+    private void ansPropertyChange(java.beans.PropertyChangeEvent evt) {//GEN-FIRST:event_ansPropertyChange
+
+    }//GEN-LAST:event_ansPropertyChange
 
     /**
      * @param args the command line arguments
      */
+    
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
@@ -179,15 +190,14 @@ public class Q1 extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
+    private javax.swing.JRadioButton IncorrectRB1;
+    private javax.swing.JRadioButton IncorrectRB2;
+    private javax.swing.JRadioButton IncorrectRB3;
+    private javax.swing.JLabel Q1Label;
+    private javax.swing.JLabel Q1Label2;
+    private javax.swing.JRadioButton ans;
+    private javax.swing.JButton back1;
     private javax.swing.JInternalFrame jInternalFrame3;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JRadioButton jRadioButton1;
-    private javax.swing.JRadioButton jRadioButton2;
-    private javax.swing.JRadioButton jRadioButton3;
-    private javax.swing.JRadioButton jRadioButton4;
-    private javax.swing.JRadioButton jRadioButton5;
-    private javax.swing.JTextField jTextField1;
+    private javax.swing.JButton next1;
     // End of variables declaration//GEN-END:variables
 }
